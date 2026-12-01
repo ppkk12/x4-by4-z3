@@ -1,0 +1,88 @@
+INDEPENDENT VERIFICATION: x^4 + b y^4 = z^3, gcd(x,y)=1  (code: v.py, sanity.py, elim.py, bf.c)
+Result: all 31 b PASS. Only solutions (+-1,0,1).
+
+Method checks (own derivation):
+- all b squarefree, b>3 (units +-1), b mod 8 != 7, 3 does not divide h(Q(sqrt-b)) (h listed in out.txt).
+- z odd: z even forces x,y odd (b(y^4) even & x even gives 2 mod 4) and then 1+b = 0 mod 8 -> b=7 mod 8. OK.
+- (x^2+y^2 sqrt-b),(x^2-y^2 sqrt-b) coprime: common prime P|2 impossible (z odd); P|x and P|sqrt-b gives p|b,p|x, v_p(z^3)=1. OK.
+- Only b=91 is 3 mod 4 (in fact 3 mod 8): k=8 case (a,c odd) included; gamma^3 in Z[sqrt-b] automatically since (O/2)^* = F4^*.
+- d over all +- squarefree divisors of rad(3b) (d odd if k=8), e in {+-1,+-3}, d1=d,e1=e (k=1) / 2d,2e (k=8); u,s odd for k=8.
+- Local test: 1-variable p-adic tree on P^1 (u:s) (square classes are invariant under scaling), p | 6b, exact termination; no case inconclusive.
+  Sanity: 0 false negatives on random genuinely-soluble systems; exhaustive |u|,s<=150 search finds global points only in (1,1,3) at (u,s)=(+-1,0) (trivial).
+- Elimination counts per b (R=real, p=prime): see elim.txt. In every b the unique survivor is (k,d,e)=(1,1,3), which necessarily contains the trivial
+  solution (u,s)=(1,0) so it cannot be removed locally.
+- Proof curve: Jacobian via ellfromeqn; ellrank upper bound 0; L(E,1)!=0 (independent, Kolyvagin); #C(Q) found by hyperellratpoints(.,10^4)
+  PLUS points at infinity counted by hand (hyperellratpoints omits them) equals #E(Q)_tors, so C(Q) is fully known; each point mapped back
+  (H: T must be a rational square) gives only x=0 or s=0 (y=0), i.e. no nontrivial solution.
+- Note: in (1,1,3), C1 and C2 sometimes have rank 1 (e.g. b=5), so the choice of quotient matters; at least one of C1,C2,H always had rank 0.
+No logical gap found. Minor caveat: hyperellratpoints does not return points at infinity on even-degree models; they must be added
+(leading coeff square -> 2 points), which was done.
+
+Brute force (bf.c, 128-bit, cube-residue filter mod 7*9*13*19*37 + exact cbrt check): coprime 0<=x<=10^4, 1<=y<=10^4, all 31 b: 0 solutions.
+Positive control (bfctl.c) finds e.g. b=11 (2,1,3), b=2 (3,5,11), b=23 (8,7,39), b=35 (6,1,11).
+
+Per-b results:
+PASS b=  5  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=2.22724, #C(Q) found=4
+PASS b=  6  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=2.54597, #C(Q) found=2
+PASS b= 17  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.13297, #C(Q) found=2
+PASS b= 21  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=3.72278, #C(Q) found=2
+PASS b= 33  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.43977, #C(Q) found=2
+PASS b= 37  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=3.275, #C(Q) found=4
+PASS b= 41  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=0.90915, #C(Q) found=2
+PASS b= 42  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=3.13047, #C(Q) found=2
+PASS b= 57  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.2559, #C(Q) found=2
+PASS b= 65  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.62044, #C(Q) found=2
+PASS b= 66  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=5.59198, #C(Q) found=2
+PASS b= 77  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=2.27021, #C(Q) found=4
+PASS b= 78  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=2.68163, #C(Q) found=2
+PASS b= 85  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=2.16074, #C(Q) found=4
+PASS b= 91  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=5.1605, #C(Q) found=2
+PASS b= 93  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=2.56626, #C(Q) found=2
+PASS b=101  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=0.495554, #C(Q) found=4
+PASS b=105  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=2.15603, #C(Q) found=2
+PASS b=113  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=0.705605, #C(Q) found=2
+PASS b=114  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=5.59733, #C(Q) found=4
+PASS b=137  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=6.05193, #C(Q) found=2
+PASS b=138  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=4.65031, #C(Q) found=2
+PASS b=141  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=4.62538, #C(Q) found=2
+PASS b=145  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.32593, #C(Q) found=2
+PASS b=149  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=0.407999, #C(Q) found=4
+PASS b=161  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.29168, #C(Q) found=2
+PASS b=165  survivor (k,d,e)=(1,1,3)  proved by C2: rank in [0,0], #tors=2, L(E,1)=4.44714, #C(Q) found=2
+PASS b=173  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=0.378642, #C(Q) found=4
+PASS b=177  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=0.946083, #C(Q) found=2
+PASS b=185  survivor (k,d,e)=(1,1,3)  proved by C1: rank in [0,0], #tors=2, L(E,1)=1.24758, #C(Q) found=2
+PASS b=197  survivor (k,d,e)=(1,1,3)  proved by H: rank in [0,0], #tors=4, L(E,1)=0.354829, #C(Q) found=4
+
+Elimination table:
+5 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+6 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+17 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+21 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+33 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+37 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+41 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+42 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 2, (1, 7): 1}
+57 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+65 64 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 5}
+66 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 3}
+77 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 3}
+78 64 {(1, 2): 45, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 2}
+85 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 3}
+91 128 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 5, (8, 2): 24, (8, 'R'): 16, (8, 3): 21, (8, 7): 3}
+93 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+101 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+105 64 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 4, (1, 5): 1}
+113 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+114 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 3}
+137 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+138 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 2, (1, 23): 1}
+141 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 47): 1}
+145 64 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 5): 3, (1, 3): 2}
+149 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+161 64 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 4, (1, 7): 1}
+165 64 {(1, 2): 44, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 3}
+173 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}
+177 32 {(1, 2): 20, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 3}
+185 64 {(1, 2): 42, (1, 'R'): 16, (1, 'surv'): 1, (1, 3): 5}
+197 32 {(1, 2): 22, (1, 'R'): 8, (1, 'surv'): 1, (1, 3): 1}

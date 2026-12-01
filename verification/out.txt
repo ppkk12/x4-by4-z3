@@ -1,0 +1,185 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+  ***   Warning: new maximum stack size = 4000002048 (3814.699 Mbytes).
+PASS b=5
+b=5 (b mod 8=5, h=2) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=14
+    H: rank in [0,0], #tors=4, L(E,1)=2.22724, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=6
+b=6 (b mod 8=6, h=2) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [0,0], #tors=2, L(E,1)=2.54597, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=17
+b=17 (b mod 8=1, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.13297, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=21
+b=21 (b mod 8=5, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=14
+    C2: rank in [0,0], #tors=2, L(E,1)=3.72278, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=33
+b=33 (b mod 8=1, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.43977, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=37
+b=37 (b mod 8=5, h=2) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    H: rank in [0,0], #tors=4, L(E,1)=3.275, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=41
+b=41 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=0.90915, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=42
+b=42 (b mod 8=2, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [0,0], #tors=2, L(E,1)=3.13047, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=57
+b=57 (b mod 8=1, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.2559, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=65
+b=65 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.62044, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=66
+b=66 (b mod 8=2, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [0,0], #tors=2, L(E,1)=5.59198, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=77
+b=77 (b mod 8=5, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    H: rank in [0,0], #tors=4, L(E,1)=2.27021, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=78
+b=78 (b mod 8=6, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [0,0], #tors=2, L(E,1)=2.68163, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=85
+b=85 (b mod 8=5, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    H: rank in [0,0], #tors=4, L(E,1)=2.16074, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=91
+b=91 (b mod 8=3, h=2) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [0,0], #tors=2, L(E,1)=5.1605, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=93
+b=93 (b mod 8=5, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [0,0], #tors=2, L(E,1)=2.56626, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=101
+b=101 (b mod 8=5, h=14) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    H: rank in [0,0], #tors=4, L(E,1)=0.495554, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=105
+b=105 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=2.15603, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=113
+b=113 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=0.705605, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=114
+b=114 (b mod 8=2, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [2,2], #tors=2, L(E,1)=1.98872e-41, #C(Q) found=26
+    H: rank in [0,0], #tors=4, L(E,1)=5.59733, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=137
+b=137 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=6.05193, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=138
+b=138 (b mod 8=2, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [0,0], #tors=2, L(E,1)=4.65031, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=141
+b=141 (b mod 8=5, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [0,0], #tors=2, L(E,1)=4.62538, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=145
+b=145 (b mod 8=1, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.32593, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=149
+b=149 (b mod 8=5, h=14) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=2
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    H: rank in [0,0], #tors=4, L(E,1)=0.407999, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=161
+b=161 (b mod 8=1, h=16) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.29168, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=165
+b=165 (b mod 8=5, h=8) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C2
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=10
+    C2: rank in [0,0], #tors=2, L(E,1)=4.44714, #C(Q) found=2
+      -> C2 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=173
+b=173 (b mod 8=5, h=14) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    H: rank in [0,0], #tors=4, L(E,1)=0.378642, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
+PASS b=177
+b=177 (b mod 8=1, h=4) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=0.946083, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=185
+b=185 (b mod 8=1, h=16) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by C1
+    C1: rank in [0,0], #tors=2, L(E,1)=1.24758, #C(Q) found=2
+      -> C1 proves case; affine x-coords of points: []; inf pts: 2
+PASS b=197
+b=197 (b mod 8=5, h=10) survivors after real+p|6b local tests: [(1, 1, 3)]
+  (k,d,e)=(1,1,3) d1=1 e1=3: PROVED by H
+    C1: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    C2: rank in [1,1], #tors=2, L(E,1)=0, #C(Q) found=6
+    H: rank in [0,0], #tors=4, L(E,1)=0.354829, #C(Q) found=4
+      -> H proves case; affine x-coords of points: [Fraction(0, 1)]; inf pts: 2
