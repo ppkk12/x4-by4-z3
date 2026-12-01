@@ -1,0 +1,168 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs,longtable,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OK}{\mathcal{O}_K}
+
+\title{The equation $x^4+5y^4=z^3$ and thirty further cases of $x^4+by^4=z^3$}
+\author{ppkk12}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove that the only primitive integer solutions of $x^4+5y^4=z^3$ are $(\pm1,0,1)$.
+This answers a question in the recent survey of Ratcliffe and Grechuk on the generalised Fermat equation,
+where $b=5$ is named as the first unresolved case of $x^4+by^4=z^3$.
+The same method, a descent over $\Q(\sqrt{-b})$ followed by local arguments and a rank-zero
+elliptic quotient, proves the analogous statement for thirty further values
+$b\in\{6,17,21,33,37,41,42,57,65,66,77,78,85,91,93,101,105,113,114,137,138,141,145,149,161,165,173,177,185,197\}$.
+For $b=5$ the proof is short enough to be checked by hand, apart from the rank of one elliptic curve of conductor $3600$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a positive integer $b$, consider
+\begin{equation}\label{eq:main}
+x^4+by^4=z^3,\qquad x,y,z\in\Z,\quad \gcd(x,y)=1 .
+\end{equation}
+(For $\gcd(x,y)=1$ is equivalent to $\gcd(x,y,z)=1$ when $b$ is squarefree, see Lemma~\ref{lem:elem}.)
+Every $b$ has the trivial solutions $(\pm1,0,1)$. Equation~\eqref{eq:main} has signature $(4,4,3)$ and
+$\tfrac14+\tfrac14+\tfrac13<1$, so by Darmon--Granville \cite{DG} it has only finitely many primitive solutions for each $b$.
+The survey \cite[\S2.4]{RG} records the cases solved so far: $b=2$ (S\"oderlund \cite{S17}; the solutions are the trivial ones and $(\pm3,\pm5,11)$),
+$b=3$ (Terai \cite{T}), $b$ the square of a prime (\cite{S20}), and $b\in\{19,43,67\}$ (S\"oderlund \cite{S19}).
+It then states: \emph{``The next case is $b=5$, and we do not know whether this case has been solved.''}
+We have found no later treatment of $b=5$ (searches of arXiv, of the Hexagon preprint server, and of Grechuk's list of open Diophantine problems \cite{Gopen}, December 2026).
+
+\begin{theorem}\label{thm:5}
+The only solutions of $x^4+5y^4=z^3$ with $\gcd(x,y)=1$ are $(x,y,z)=(\pm1,0,1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:list}
+Let $b\in\mathcal B=\{5,6,17,21,33,37,41,42,57,65,66,77,78,85,91,93,101,105,113,114,137,138,141,145,149,161,165,173,177,185,197\}$.
+Then the only solutions of \eqref{eq:main} are $(\pm1,0,1)$.
+\end{theorem}
+
+The set $\mathcal B$ is exactly the set of $b\le 200$ for which the method below succeeds.
+As a check, the same programme also proves $b=43$, in agreement with \cite{S19}.
+
+\subsection*{Status of the computations}
+Theorem~\ref{thm:5} is proved in \S\ref{sec:b5} by hand, apart from two standard machine facts about one elliptic curve:
+its Mordell--Weil rank is $0$ and its torsion subgroup is $\Z/2\times\Z/2$.
+The rank is proved by a complete $2$-descent (PARI/GP \texttt{ellrank}, upper bound $0$), and confirmed independently by $L(E,1)\approx2.2272\neq0$ and Kolyvagin's theorem.
+Theorem~\ref{thm:list} is proved the same way, with the local eliminations and the rank and torsion computations done by computer (\S\ref{sec:comp}).
+
+\section{The descent}
+\begin{lemma}\label{lem:elem}
+Let $b>3$ be squarefree with $b\not\equiv 7\pmod 8$, and let $(x,y,z)$ solve \eqref{eq:main} with $xy\neq0$.
+Then $z>0$, $z$ is odd, and $\gcd(z,b)=1$. Moreover $\gcd(x,y,z)=1$ if and only if $\gcd(x,y)=1$.
+\end{lemma}
+\begin{proof}
+$z^3=x^4+by^4>0$. If $x,y$ are both odd then $x^4+by^4\equiv 1+b\pmod{16}$, which is $\not\equiv0\pmod 8$ since $b\not\equiv7\pmod 8$; so $z$ is odd.
+(If exactly one of $x,y$ is even, $z$ is odd as $x^4+by^4$ is.) If $p\mid b$ and $p\mid z$ then $p\mid x$, so $p^3\mid by^4$, so $p\mid y$ since $p^2\nmid b$.
+The last statement is the same argument.
+\end{proof}
+
+Let $K=\Q(\sqrt{-b})$ with $b>3$ squarefree, so $\OK^\times=\{\pm1\}$, and assume $3\nmid h_K$.
+Put $\alpha=x^2+y^2\sqrt{-b}\in\OK$, so $N(\alpha)=z^3$.
+A prime ideal dividing both $(\alpha)$ and $(\bar\alpha)$ divides $2x^2$, $2y^2\sqrt{-b}$ and $z$; by Lemma~\ref{lem:elem} it lies above neither $2$ nor a prime dividing $b$, so it divides $x^2$ and $y^2$, which is impossible.
+Hence $(\alpha)=I^3$, and as $3\nmid h_K$ the ideal $I$ is principal. Since $\pm1$ are cubes, $\alpha=\gamma^3$ with $\gamma\in\OK$.
+
+\emph{Case $b\equiv1,2\pmod 4$.} Then $\OK=\Z[\sqrt{-b}]$, $\gamma=a+c\sqrt{-b}$ and
+\begin{equation}\label{eq:param}
+x^2=a(a^2-3bc^2),\qquad y^2=c(3a^2-bc^2),\qquad z=a^2+bc^2 .
+\end{equation}
+\emph{Case $b\equiv3\pmod 8$.} Then also $\gamma=(a+c\sqrt{-b})/2$ with $a,c$ odd is possible, giving \eqref{eq:param} with the right-hand sides of the first two equations divided by $8$ and $z=(a^2+bc^2)/4$. We write $k\in\{1,8\}$ for the two cases.
+
+In all cases $\gcd(a,c)=1$, and $ac\neq0$ when $xy\neq0$.
+Since $\gcd(a,a^2-3bc^2)\mid 3b$ and $\gcd(c,3a^2-bc^2)\mid3$, there are squarefree integers $d\mid 3b$, $e\mid 3$ (with signs) such that
+\[
+a=du^2,\quad a^2-3bc^2=d_1w^2,\qquad c=es^2,\quad 3a^2-bc^2=e_1r^2,
+\]
+with $u,s\ge1$, $\gcd(u,s)=1$, $\gcd(d,e)=1$, and $(d_1,e_1)=(d,e)$ if $k=1$, $(d_1,e_1)=(2d,2e)$ if $k=8$ (then $a,c$ odd, so $d$ odd and $u,s$ odd). Hence
+\begin{align}
+d_1w^2&=d^2u^4-3be^2s^4,\label{E1}\\
+e_1r^2&=3d^2u^4-be^2s^4.\label{E2}
+\end{align}
+Each solution of \eqref{E1}--\eqref{E2} gives rational points on the three genus-one curves
+\[
+C_1:\ Y^2=d_1(d^2X^4-3be^2),\quad C_2:\ Y^2=e_1(3d^2X^4-be^2),\quad H:\ Y^2=d_1e_1(d^2T^2-3be^2)(3d^2T^2-be^2),
+\]
+via $X=u/s$ and $T=u^2/s^2$. (The points at infinity of these models correspond to $s=0$, and $X=0$ or $T=0$ to $u=0$; both are excluded when $xy\ne0$.)
+
+\begin{remark}
+For $(d,e)=(1,3)$ and $k=1$ the curve $H$ is $Y^2=9(T^2-27b)(T^2-3b)$, i.e.\ $E_b:\ Y^2=(T^2-27b)(T^2-3b)$, which has the four obvious points $T=\infty$ (two) and $(0,\pm 9b)$.
+Its Jacobian has $(\Z/2)^2\subseteq E(\Q)_{\rm tors}$. In most of our cases $(1,3)$ is the only pair surviving the local tests, and the proof reduces to showing $\operatorname{rank}E_b(\Q)=0$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:5}}\label{sec:b5}
+Let $b=5$. Here $h_K=2$ and $k=1$, $d\in\{\pm1,\pm3,\pm5,\pm15\}$, $e\in\{\pm1,\pm3\}$. Suppose $xy\neq0$.
+As $z=a^2+5c^2$ is odd, $a+c$ is odd, so exactly one of $u,s$ is even.
+Odd squares are $1$ or $9$ modulo $16$; fourth powers are $1$ (odd) or $0$ (even) modulo $16$.
+
+\emph{$u$ odd, $s$ even.} By \eqref{E1}, $dw^2\equiv d^2\pmod{16}$ with $w$ odd, so $w^2\equiv d$, i.e.\ $d\equiv1,9\pmod{16}$: $d\in\{1,-15\}$.
+Then \eqref{E2} gives $er^2\equiv3d^2\equiv3$, $r$ odd, so $r^2\equiv 3e^{-1}\pmod{16}$, which is $3,13,1,15$ for $e=1,-1,3,-3$. Hence $e=3$.
+
+\emph{$u$ even, $s$ odd.} By \eqref{E2}, $er^2\equiv-5e^2$, so $r^2\equiv-5e\equiv 11,5,1,15$ for $e=1,-1,3,-3$; hence $e=3$.
+Then \eqref{E1} gives $dw^2\equiv-15\cdot9\equiv9$, so $w^2\equiv 9d^{-1}\in\{1,9\}$ and again $d\in\{1,-15\}$.
+
+The pair $(-15,3)$ would give $3\mid a$ and $3\mid c$, so $(d,e)=(1,3)$, and
+\[
+w^2=u^4-135s^4,\qquad r^2=u^4-15s^4 .
+\]
+Multiplying, $(wr/s^4)^2=(T^2-135)(T^2-15)$ with $T=u^2/s^2\neq0$.
+The curve $C:\ Y^2=(T^2-135)(T^2-15)$ has genus one and two rational points at infinity, so $C\cong E$ where
+\[
+E:\ y^2=x^3-975x+8750\qquad(\text{conductor }3600),
+\]
+a minimal model of the Jacobian. We have $\operatorname{rank}E(\Q)=0$ (2-descent; also $L(E,1)=2.22723978\ldots\neq0$) and $E(\Q)_{\rm tors}\cong\Z/2\times\Z/2$.
+Hence $\#C(\Q)=4$, and these are the two points at infinity and $(0,\pm45)$.
+So $T\in\{0,\infty\}$, i.e.\ $u=0$ or $s=0$, a contradiction. Finally $y=0$ forces $x=\pm1$, $z=1$, and $x=0$ forces $5y^4=z^3$ with $|y|=1$, impossible. \qed
+
+\section{Proof of Theorem~\ref{thm:list}}\label{sec:comp}
+For each $b\in\mathcal B$ we check: $b$ is squarefree, $b\not\equiv7\pmod8$, and $3\nmid h_K$.
+For each admissible $(k,d,e)$ we test \eqref{E1}--\eqref{E2} for solubility over $\mathbb R$ and modulo $64$, and modulo $p^3$ $(p=3,5)$, $p^2$ $(7\le p\le13)$ or $p$ $(p>13)$ for each prime $p\mid 3b$, with $p\nmid\gcd(u,s)$
+(and $u,s$ odd when $k=8$). These are necessary conditions only, so this step can only overcount.
+For every surviving triple we exhibit one of $C_1,C_2,H$ whose Jacobian $E$ has rank $0$ (2-descent upper bound $0$; in every case also $L(E,1)>0.35$), with all rational points listed:
+the number of rational points found (including points at infinity) equals $\#E(\Q)_{\rm tors}$, so the list is complete.
+None of these points gives a solution with $xy\neq0$. Table~\ref{tab} lists the data.
+
+\begin{longtable}{rllllrr}
+\caption{Surviving triples (all with $k=1$) and the rank-zero quotient used. $[a_1,\dots,a_6]$ is a minimal model of the Jacobian.}\label{tab}\\
+\toprule
+$b$ & $(d,e)$ & curve & minimal model & conductor & $L(E,1)$ & $\#E_{\rm tors}$\\
+\midrule
+\input{table.tex}
+\bottomrule
+\end{longtable}
+
+For the other squarefree $b\le200$ with $b\not\equiv7\pmod 8$ and $3\nmid h_K$, namely
+$b=2$, $10,11,13,14,19,22,30,34,35,46,51,58,62,67,69,70,73,74,82,86,94,97,102,115,122,123,130,131,133,134,142,146,154,155,158,163,166,178,179,181,187,190,193,194,195$,
+some surviving triple has all three quotients of positive rank, and the method does not decide the equation (it is not expected to: $b=2$ and $b=11$ have the non-trivial solutions $(3,5,11)$ and $(2,1,3)$; $b=19,67$ were settled in \cite{S19} by other means).
+Elliptic Chabauty or a Mordell--Weil sieve on the genus-five curve \eqref{E1}--\eqref{E2} should handle many of them.
+The values with $3\mid h_K$ ($b=26,29,38,53,59,61,83,89,106,107,109,110,118,129,139,157,170,174,182,186$) need the usual twist by representatives of the $3$-torsion of the class group, which we have not done.
+
+\subsection*{Independent checks}
+A direct search finds no solution of \eqref{eq:main} with $0\le x\le 10^4$, $1\le y\le 10^4$ for any $b\in\mathcal B$.
+For $b=3$ and $b=43$ the programme reproduces the known results.
+The computations were repeated by an independently written program, whose finer local tests leave only $(k,d,e)=(1,1,3)$ for every $b\in\mathcal B$; it confirms all thirty-one cases.
+
+\subsection*{Disclosure}
+AI tools were used in the literature search, in drafting the proofs and code, and in the computations.
+All proofs and computations were checked by independent re-implementation and by an independent line-by-line verification of the proof of Theorem~\ref{thm:5}.
+Code and data: \url{https://github.com/ppkk12/x4-by4-z3}.
+
+\begin{thebibliography}{9}
+\bibitem{RG} A.~Ratcliffe and B.~Grechuk, \emph{Generalised Fermat equation: a survey of solved cases}, Expo. Math. (2025), 125688; arXiv:2412.11933.
+\bibitem{Gopen} B.~Grechuk, \emph{A systematic approach to Diophantine equations: open problems}, arXiv:2404.08518 (v11, 2026).
+\bibitem{S17} G.~S\"oderlund, \emph{The primitive solutions to the Diophantine equation $2X^4+Y^4=Z^3$}, Notes Number Theory Discrete Math. 23 (2017), 36--44.
+\bibitem{S19} G.~S\"oderlund, paper of 2019 treating $x^4+by^4=z^3$ for $b\in\{3,19,43,67\}$; cited as reference [137] in \cite{RG}.
+\bibitem{S20} G.~S\"oderlund, \emph{On the Diophantine equation $h^2X^4+Y^4=Z^3$}, Int. J. Algebra 14 (2020), no.~1--4 (Hikari).
+\bibitem{T} N.~Terai, 1994, the equation $x^4+3y^4=z^3$; cited as reference [144] in \cite{RG}.
+\bibitem{DG} H.~Darmon and A.~Granville, \emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. 27 (1995), 513--543.
+\end{thebibliography}
+\end{document}

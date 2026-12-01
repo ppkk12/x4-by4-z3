@@ -1,0 +1,33 @@
+b=5 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=6 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=17 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=21 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=33 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=37 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=41 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=42 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=57 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=65 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=66 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=77 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=78 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=85 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=91 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=93 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=101 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=105 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=113 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=114 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=137 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=138 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=141 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=145 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=149 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=161 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=165 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=173 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=177 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=185 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+b=197 nontrivial solutions with 0<=x<=10000,1<=y<=10000: 0
+TOTAL 0 (cube tests after filter: 11305734)
+selftest 1 0
